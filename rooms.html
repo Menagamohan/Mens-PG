@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Vijay PG Mens Hostel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+        
+         :root {
+            --red: #DC2626;
+            --red-dark: #991B1B;
+            --red-light: #EF4444;
+            --red-glow: rgba(220, 38, 38, .3);
+            --black: #0A0A0A;
+            --black-light: #1A1A1A;
+            --black-card: #141414;
+            --white: #FFF;
+            --g400: #A3A3A3;
+            --g500: #737373;
+            --g600: #525252;
+            --g700: #404040;
+            --g800: #262626
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden
+        }
+        
+         ::-webkit-scrollbar {
+            width: 8px
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--black)
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--red);
+            border-radius: 10px
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(10, 10, 10, .95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(220, 38, 38, .2)
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none
+        }
+        
+        .nav-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 4px 15px var(--red-glow)
+        }
+        
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column
+        }
+        
+        .nav-logo-text .brand {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.2
+        }
+        
+        .nav-logo-text .sub {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--red-light);
+            letter-spacing: .15em;
+            text-transform: uppercase
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--g400);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: .3s;
+            position: relative
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+            background: rgba(220, 38, 38, .1)
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--red);
+            border-radius: 2px
+        }
+        
+        .nav-cta {
+            background: var(--red)!important;
+            color: var(--white)!important;
+            font-weight: 600!important;
+            box-shadow: 0 4px 15px var(--red-glow)
+        }
+        
+        .nav-cta:hover {
+            background: var(--red-dark)!important;
+            transform: translateY(-1px)
+        }
+        
+        .nav-cta::after {
+            display: none!important
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, .98);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px
+        }
+        
+        .mobile-menu.open {
+            display: flex;
+            animation: fadeIn .3s
+        }
+        
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--g400);
+            font-size: 20px;
+            font-weight: 500;
+            padding: 14px 40px;
+            border-radius: 12px;
+            transition: .3s;
+            width: 80%;
+            text-align: center
+        }
+        
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            color: var(--white);
+            background: rgba(220, 38, 38, .15)
+        }
+        
+        .page-hero {
+            padding: 140px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+        
+        .page-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0
+        }
+        
+        .page-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .1;
+            filter: grayscale(80%)
+        }
+        
+        .page-hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--red-glow), transparent 70%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0
+        }
+        
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto
+        }
+        
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-bottom: 16px
+        }
+        
+        .page-hero h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            font-weight: 900;
+            letter-spacing: -.04em;
+            line-height: 1;
+            margin-bottom: 16px
+        }
+        
+        .page-hero h1 .red {
+            color: var(--red)
+        }
+        
+        .page-hero p {
+            font-size: 17px;
+            color: var(--g400);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto
+        }
+        
+        .section {
+            padding: 100px 24px
+        }
+        /* FILTER TABS */
+        
+        .room-filters {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap
+        }
+        
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--g800);
+            background: transparent;
+            color: var(--g400);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: .3s;
+            font-family: 'Inter', sans-serif
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--red-glow)
+        }
+        /* ROOM CARDS */
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px
+        }
+        
+        .room-card {
+            background: var(--black-card);
+            border: 1px solid var(--g800);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .4s;
+            position: relative
+        }
+        
+        .room-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(220, 38, 38, .4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .4), 0 0 40px var(--red-glow)
+        }
+        
+        .room-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden
+        }
+        
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s
+        }
+        
+        .room-card:hover .room-image img {
+            transform: scale(1.08)
+        }
+        
+        .room-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, .7), transparent 50%)
+        }
+        
+        .room-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px
+        }
+        
+        .room-price {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(10, 10, 10, .8);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .1)
+        }
+        
+        .room-price .amount {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1
+        }
+        
+        .room-price .period {
+            font-size: 10px;
+            color: var(--g400);
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+        
+        .room-info {
+            padding: 24px
+        }
+        
+        .room-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -.02em
+        }
+        
+        .room-desc {
+            font-size: 13px;
+            color: var(--g500);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 300
+        }
+        
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px
+        }
+        
+        .room-amenity {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--g400);
+            background: var(--black);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--g800)
+        }
+        
+        .room-amenity iconify-icon {
+            color: var(--red);
+            font-size: 13px
+        }
+        
+        .book-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 4px 15px var(--red-glow);
+            font-family: 'Inter', sans-serif
+        }
+        
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--red-glow);
+            background: linear-gradient(135deg, var(--red-light), var(--red))
+        }
+        
+        .book-btn iconify-icon {
+            font-size: 18px;
+            transition: transform .3s
+        }
+        
+        .book-btn:hover iconify-icon {
+            transform: scale(1.2)
+        }
+        /* COMPARISON TABLE */
+        
+        .compare-table-wrap {
+            overflow-x: auto;
+            margin-top: 80px
+        }
+        
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px
+        }
+        
+        .compare-table thead th {
+            background: var(--red);
+            color: #fff;
+            padding: 16px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            text-align: left
+        }
+        
+        .compare-table thead th:first-child {
+            border-radius: 12px 0 0 0
+        }
+        
+        .compare-table thead th:last-child {
+            border-radius: 0 12px 0 0
+        }
+        
+        .compare-table tbody td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--g800);
+            font-size: 14px;
+            color: var(--g400)
+        }
+        
+        .compare-table tbody tr:hover {
+            background: rgba(220, 38, 38, .03)
+        }
+        
+        .compare-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--white)
+        }
+        
+        .compare-table .check {
+            color: #22C55E
+        }
+        
+        .compare-table .cross {
+            color: var(--g600)
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px
+        }
+        
+        .section-tag::before,
+        .section-tag::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--red);
+            opacity: .5
+        }
+        
+        .section-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            line-height: 1.1;
+            margin-bottom: 16px
+        }
+        
+        .section-title .red {
+            color: var(--red)
+        }
+        
+        .section-desc {
+            font-size: 16px;
+            color: var(--g500);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 300
+        }
+        
+        .footer {
+            background: var(--black-light);
+            border-top: 1px solid var(--g800);
+            padding: 60px 24px 30px
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px
+        }
+        
+        .footer-brand .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+        
+        .footer-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff
+        }
+        
+        .footer-brand .logo-text {
+            font-size: 16px;
+            font-weight: 800
+        }
+        
+        .footer-brand p {
+            font-size: 13px;
+            color: var(--g500);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 300
+        }
+        
+        .footer-socials {
+            display: flex;
+            gap: 10px
+        }
+        
+        .footer-social {
+            width: 38px;
+            height: 38px;
+            background: var(--black);
+            border: 1px solid var(--g800);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g400);
+            text-decoration: none;
+            transition: .3s;
+            font-size: 18px
+        }
+        
+        .footer-social:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            transform: translateY(-2px)
+        }
+        
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 20px
+        }
+        
+        .footer-col a {
+            display: block;
+            font-size: 13px;
+            color: var(--g500);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: .3s
+        }
+        
+        .footer-col a:hover {
+            color: var(--red);
+            transform: translateX(4px)
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--g800);
+            display: flex;
+            justify-content: space-between
+        }
+        
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--g600)
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 900;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, .4);
+            text-decoration: none;
+            animation: bounce 2s ease-in-out infinite
+        }
+        
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--black-card);
+            border: 1px solid var(--red);
+            border-radius: 14px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 9999;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: .4s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 20px var(--red-glow)
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1
+        }
+        
+        .toast iconify-icon {
+            color: #25D366;
+            font-size: 24px
+        }
+        
+        .toast-text .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff
+        }
+        
+        .toast-text .desc {
+            font-size: 11px;
+            color: var(--g400);
+            margin-top: 2px
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .8s cubic-bezier(.16, 1, .3, 1)
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+            to {
+                opacity: 1
+            }
+        }
+        
+        @media(max-width:1024px) {
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+        
+        @media(max-width:768px) {
+            .navbar {
+                padding: 0 20px
+            }
+            .nav-links {
+                display: none
+            }
+            .mobile-toggle {
+                display: block
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                margin: 0 auto
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 32px
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center
+            }
+            .section {
+                padding: 70px 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon">V</div>
+            <div class="nav-logo-text"><span class="brand">Vijay PG</span><span class="sub">Mens Hostel</span></div>
+        </a>
+        <div class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rooms.html" class="active">Rooms</a><a href="gallery.html">Gallery</a><a href="contact.html" class="nav-cta">Contact Us</a></div>
+        <button class="mobile-toggle" id="mobileToggle"><iconify-icon icon="lucide:menu" id="menuIcon"></iconify-icon></button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="rooms.html" class="active">Rooms</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div>
+
+    <div class="page-hero">
+        <div class="page-hero-bg"><img src="https://picsum.photos/seed/vijay-rooms-bg/1920/600.jpg" alt=""></div>
+        <div class="page-hero-glow"></div>
+        <div class="container">
+            <div class="section-tag">
+                <iconify-icon icon="lucide:bed-double"></iconify-icon>Our Rooms</div>
+            <h1>Choose Your <span class="red">Perfect Room</span></h1>
+            <p>From budget-friendly shared rooms to private premium spaces — we have the right fit for every need and budget.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="room-filters reveal">
+                <button class="filter-btn active" onclick="filterRooms('all',this)">All Rooms</button>
+                <button class="filter-btn" onclick="filterRooms('budget',this)">Budget</button>
+                <button class="filter-btn" onclick="filterRooms('standard',this)">Standard</button>
+                <button class="filter-btn" onclick="filterRooms('premium',this)">Premium</button>
+            </div>
+
+            <div class="rooms-grid" id="roomsGrid">
+                <div class="room-card reveal" data-cat="standard" style="transition-delay:.1s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r1/600/440.jpg" alt="Single Sharing">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Popular</div>
+                        <div class="room-price">
+                            <div class="amount">₹6,000</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">Single Sharing</div>
+                        <div class="room-desc">Private room with single bed, perfect for those who prefer personal space and quiet study time.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bed-double"></iconify-icon>Single Bed</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Locker</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:fan"></iconify-icon>Fan/AC</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:plug"></iconify-icon>Power</div>
+                        </div><button class="book-btn" onclick="bookRoom('Single Sharing Room','₹6,000/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+
+                <div class="room-card reveal" data-cat="standard" style="transition-delay:.2s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r2/600/440.jpg" alt="Double Sharing">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Best Value</div>
+                        <div class="room-price">
+                            <div class="amount">₹4,500</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">Double Sharing</div>
+                        <div class="room-desc">Share with one roommate. Comfortable space with adequate storage and study area.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bed-double"></iconify-icon>2 Beds</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Lockers</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lamp-desk"></iconify-icon>Study Table</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:wind"></iconify-icon>Fan/Cooler</div>
+                        </div><button class="book-btn" onclick="bookRoom('Double Sharing Room','₹4,500/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+
+                <div class="room-card reveal" data-cat="budget" style="transition-delay:.3s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r3/600/440.jpg" alt="Triple Sharing">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Budget</div>
+                        <div class="room-price">
+                            <div class="amount">₹3,500</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">Triple Sharing</div>
+                        <div class="room-desc">Affordable option with three beds. Ideal for students on a budget.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bed-double"></iconify-icon>3 Beds</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Lockers</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:wind"></iconify-icon>Fan</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:plug"></iconify-icon>Power</div>
+                        </div><button class="book-btn" onclick="bookRoom('Triple Sharing Room','₹3,500/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+
+                <div class="room-card reveal" data-cat="premium" style="transition-delay:.4s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r4/600/440.jpg" alt="AC Single">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Premium</div>
+                        <div class="room-price">
+                            <div class="amount">₹8,500</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">AC Single Room</div>
+                        <div class="room-desc">Fully air-conditioned private room with attached bathroom. Premium comfort.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:snowflake"></iconify-icon>AC</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bath"></iconify-icon>Attached Bath</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Locker</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lamp-desk"></iconify-icon>Study Table</div>
+                        </div><button class="book-btn" onclick="bookRoom('AC Single Room','₹8,500/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+
+                <div class="room-card reveal" data-cat="premium" style="transition-delay:.5s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r5/600/440.jpg" alt="AC Double">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Premium</div>
+                        <div class="room-price">
+                            <div class="amount">₹6,500</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">AC Double Sharing</div>
+                        <div class="room-desc">Air-conditioned room for two. Great balance of comfort and affordability.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:snowflake"></iconify-icon>AC</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bed-double"></iconify-icon>2 Beds</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Lockers</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lamp-desk"></iconify-icon>Study Table</div>
+                        </div><button class="book-btn" onclick="bookRoom('AC Double Sharing Room','₹6,500/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+
+                <div class="room-card reveal" data-cat="budget" style="transition-delay:.6s">
+                    <div class="room-image"><img src="https://picsum.photos/seed/vijay-r6/600/440.jpg" alt="Dormitory">
+                        <div class="room-image-overlay"></div>
+                        <div class="room-badge">Economy</div>
+                        <div class="room-price">
+                            <div class="amount">₹2,500</div>
+                            <div class="period">/ month</div>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">Dormitory (4+ Bed)</div>
+                        <div class="room-desc">Most economical option. Spacious dormitory with community living experience.</div>
+                        <div class="room-amenities">
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:bed-double"></iconify-icon>4+ Beds</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:lock"></iconify-icon>Lockers</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:wind"></iconify-icon>Fan/Cooler</div>
+                            <div class="room-amenity">
+                                <iconify-icon icon="lucide:users"></iconify-icon>Community</div>
+                        </div><button class="book-btn" onclick="bookRoom('Dormitory Room','₹2,500/month')"><iconify-icon icon="mdi:whatsapp"></iconify-icon>Book Now</button></div>
+                </div>
+            </div>
+
+            <!-- COMPARISON TABLE -->
+            <div class="compare-table-wrap reveal">
+                <h3 style="font-size:24px;font-weight:800;margin-bottom:24px;text-align:center">Room <span style="color:var(--red)">Comparison</span></h3>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Dormitory</th>
+                            <th>Triple</th>
+                            <th>Double</th>
+                            <th>Single</th>
+                            <th>AC Double</th>
+                            <th>AC Single</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Price/Month</td>
+                            <td>₹2,500</td>
+                            <td>₹3,500</td>
+                            <td>₹4,500</td>
+                            <td>₹6,000</td>
+                            <td>₹6,500</td>
+                            <td>₹8,500</td>
+                        </tr>
+                        <tr>
+                            <td>Occupancy</td>
+                            <td>4+</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>Air Conditioning</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Attached Bathroom</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Locker</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Study Table</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Food Included</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>WiFi Included</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-row">
+                    <div class="logo-icon">V</div>
+                    <div class="logo-text">Vijay PG Mens Hostel</div>
+                </div>
+                <p>Your trusted home away from home since 2019.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social">
+                        <iconify-icon icon="mdi:whatsapp"></iconify-icon>
+                    </a>
+                    <a href="#" class="footer-social">
+                        <iconify-icon icon="mdi:instagram"></iconify-icon>
+                    </a>
+                    <a href="#" class="footer-social">
+                        <iconify-icon icon="mdi:facebook"></iconify-icon>
+                    </a>
+                    <a href="#" class="footer-social">
+                        <iconify-icon icon="mdi:google"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="rooms.html">Our Rooms</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+            <div class="footer-col">
+                <h4>Room Types</h4><a href="rooms.html">Single Sharing</a><a href="rooms.html">Double Sharing</a><a href="rooms.html">Triple Sharing</a><a href="rooms.html">AC Rooms</a><a href="rooms.html">Dormitory</a></div>
+            <div class="footer-col">
+                <h4>Amenities</h4><a href="about.html">WiFi</a><a href="about.html">Food</a><a href="about.html">Security</a><a href="about.html">Hot Water</a><a href="about.html">Laundry</a></div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Vijay PG Mens Hostel. All rights reserved.</p>
+            <p>Designed with <span style="color:var(--red)">❤</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+        <iconify-icon icon="mdi:whatsapp"></iconify-icon>
+    </a>
+    <div class="toast" id="toast">
+        <iconify-icon icon="mdi:whatsapp"></iconify-icon>
+        <div class="toast-text">
+            <div class="title">Opening WhatsApp</div>
+            <div class="desc" id="toastDesc">Redirecting...</div>
+        </div>
+    </div>
+
+    <script>
+        const WA = '919876543210';
+
+        function bookRoom(n, p) {
+            const m = `Hi! I'm interested in booking the *${n}* (${p}) at Vijay PG Mens Hostel. Could you please share more details and availability?`;
+            showToast(`Enquiry for ${n}`);
+            setTimeout(() => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, '_blank'), 500)
+        }
+
+        function showToast(d) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastDesc').textContent = d;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000)
+        }
+
+        function filterRooms(c, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.room-card').forEach(card => {
+                if (c === 'all' || card.dataset.cat === c) {
+                    card.style.display = '';
+                    card.style.animation = 'fadeIn .5s ease'
+                } else {
+                    card.style.display = 'none'
+                }
+            })
+        }
+        const mt = document.getElementById('mobileToggle'),
+            mm = document.getElementById('mobileMenu'),
+            mi = document.getElementById('menuIcon');
+        let mo = false;
+        mt.addEventListener('click', () => {
+            mo = !mo;
+            mm.classList.toggle('open');
+            mi.setAttribute('icon', mo ? 'lucide:x' : 'lucide:menu')
+        });
+        document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+            mo = false;
+            mm.classList.remove('open');
+            mi.setAttribute('icon', 'lucide:menu')
+        }));
+        const ro = new IntersectionObserver(e => {
+            e.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('visible')
+            })
+        }, {
+            threshold: .15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+    </script>
+</body>
+
+</html>
